@@ -14,6 +14,20 @@ The 5-fold CV search over `C` (0.01 to 10) picked `C = 1.0`, so the tuned model 
 
 Notebook: [notebooks/01_scorecard_woe_logistic.ipynb](notebooks/01_scorecard_woe_logistic.ipynb). Figures in [reports/figures/](reports/figures/).
 
+## Key charts
+
+![Holdout ROC, KS and score distribution](reports/figures/cr01_holdout.png)
+
+*Holdout discrimination (30% split, C = 1.0): ROC, KS and score distribution by outcome.* The holdout AUC of 0.668 and KS of 0.310 show a useful ranking, but the good and bad score distributions overlap a lot, so the scorecard separates risk only moderately.
+
+![Information value by feature](reports/figures/cr01_iv.png)
+
+*Information value on the training split, with the 0.02 and 0.5 cut-offs.* Checking account (IV 0.63) is the strongest feature but is dropped by the 0.5 ceiling, so the model's performance comes from the remaining features; Job (IV 0.009) is dropped by the 0.02 floor.
+
+![Outcome balance and credit amount](reports/figures/cr01_eda.png)
+
+*Class balance and the distribution of Credit amount (1,000 rows).* About 70% of applicants are good, so AUC and KS should be read against that base rate; the long right tail of Credit amount is why the numeric features use quantile bins.
+
 ## Method
 
 - `Sex` is a protected attribute. It is not a model feature. It is audited in `calibration-and-fairness` (CR03).
